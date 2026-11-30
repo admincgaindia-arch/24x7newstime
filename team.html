@@ -20,54 +20,72 @@
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Khand:wght@500;600;700&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Martel:wght@600;700;800;900&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=6">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsMediaOrganization", "name": "24x7 News Time", "url": "https://24x7newstime.in/", "logo": "https://24x7newstime.in/assets/icon.png", "email": "admin.24x7newstime@gmail.com", "telephone": ["+91-8689096000", "+91-9996647888"], "founder": [{"@type": "Person", "name": "Neeraj Jain", "jobTitle": "Founder & CEO"}, {"@type": "Person", "name": "Kailash Chand Jain", "jobTitle": "Co-Founder & Chairman"}], "employee": [{"@type": "Person", "name": "संजीव", "jobTitle": "ब्यूरो चीफ — हरियाणा"}, {"@type": "Person", "name": "परवीन जैन", "jobTitle": "समाचार संपादक"}, {"@type": "Person", "name": "वीरेंद्र सिंह", "jobTitle": "वरिष्ठ संवाददाता — दिल्ली/एनसीआर"}, {"@type": "Person", "name": "सुरेश कुमार", "jobTitle": "वरिष्ठ संवाददाता"}, {"@type": "Person", "name": "शार्यांश", "jobTitle": "डिजिटल कंटेंट एडिटर"}, {"@type": "Person", "name": "गौरव धीमान", "jobTitle": "विशेष संवाददाता"}, {"@type": "Person", "name": "मनोज", "jobTitle": "संवाददाता"}, {"@type": "Person", "name": "बसंत लाल", "jobTitle": "संवाददाता"}]}</script>
 
 <style>
-.tm-hero{position:relative;overflow:hidden;border-radius:14px;padding:34px 34px 30px;margin:0 0 26px;color:#fff;
- background:linear-gradient(130deg,#0b3b91 0%,#06256a 58%,#041a4d 100%)}
-.tm-hero::after{content:"";position:absolute;inset:0;background:
- linear-gradient(100deg,transparent 62%,rgba(212,18,27,.9) 62.4%,rgba(212,18,27,.9) 67.4%,transparent 67.8%),
- linear-gradient(100deg,transparent 69%,rgba(245,180,0,.85) 69.3%,rgba(245,180,0,.85) 71.2%,transparent 71.5%)}
+.tm-hero{position:relative;overflow:hidden;padding:36px 34px 32px;margin:0 0 30px;color:#fff;
+ background:var(--navy-deep);border-bottom:4px solid var(--red)}
+:root[data-theme="dark"] .tm-hero{background:#070b12;border:1px solid var(--rule);border-bottom:4px solid var(--red)}
+.tm-hero::after{content:"";position:absolute;inset-block:0;inset-inline-end:0;width:46%;
+ background:linear-gradient(104deg,transparent 56%,rgba(200,16,46,.85) 56.3%,rgba(200,16,46,.85) 61%,transparent 61.3%),
+ linear-gradient(104deg,transparent 64%,rgba(176,132,48,.8) 64.2%,rgba(176,132,48,.8) 66%,transparent 66.3%)}
 .tm-hero > *{position:relative;z-index:2}
-.tm-kick{font-family:var(--head);font-weight:600;letter-spacing:3px;font-size:14px;color:var(--gold);text-transform:uppercase}
-.tm-hero h1{font-family:var(--head);font-size:clamp(30px,4vw,46px);line-height:1.05;margin:8px 0 10px}
-.tm-hero p{margin:0;max-width:60ch;color:#d7e0f6;font-size:17px}
-.tm-stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:20px}
-.tm-stats div{min-width:92px}
-.tm-stats b{display:block;font-family:var(--head);font-size:30px;line-height:1;color:var(--gold)}
-.tm-stats span{font-size:14px;color:#cdd8f5}
-.tm-sec{display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--blue-deep);margin:30px 0 18px}
-.tm-sec h2{margin:0;font-family:var(--head);font-weight:700;font-size:26px;line-height:1;color:#fff;background:var(--blue-deep);padding:10px 30px 6px 16px;position:relative;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%)}
-.tm-sec h2::after{content:"";position:absolute;right:0;top:0;bottom:0;width:22px;background:var(--red);clip-path:polygon(16px 0,100% 0,6px 100%,0 100%)}
-:root[data-theme="dark"] .tm-sec{border-color:var(--blue)}
-.tm-lead{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.tm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.tm-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column}
-.tm-card.big{flex-direction:row;gap:18px;align-items:flex-start;border-top:4px solid var(--red)}
+.tm-hero h1{font-size:clamp(32px,4.2vw,50px);line-height:1.04;margin:0 0 12px}
+.tm-hero p{margin:0;max-width:58ch;color:#ccd7ef;font-size:17.5px}
+.tm-stats{display:flex;gap:0;flex-wrap:wrap;margin-top:26px;border-top:1px solid rgba(255,255,255,.22);
+ padding-top:18px}
+.tm-stats div{min-width:112px;padding-inline:20px;border-inline-start:1px solid rgba(255,255,255,.22)}
+.tm-stats div:first-child{border-inline-start:0;padding-inline-start:0}
+.tm-stats b{display:block;font-family:var(--head);font-weight:800;font-size:31px;line-height:1;color:#fff}
+.tm-stats span{font-size:14.5px;color:#a9bada}
+.tm-sec{border-top:3px solid var(--ink);padding-top:9px;margin:36px 0 18px}
+.tm-sec h2{margin:0;font-size:27px}
+.tm-lead{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--rule)}
+.tm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+ border-top:1px solid var(--rule)}
+.tm-card{display:flex;flex-direction:column;padding:22px 22px 24px;
+ border-inline-start:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tm-grid .tm-card:nth-child(4n+1),.tm-lead .tm-card:first-child{border-inline-start:0;padding-inline-start:0}
+.tm-card.big{flex-direction:row;gap:22px;align-items:flex-start}
 .tm-ph{position:relative;flex:none}
-.tm-ph img{width:104px;height:104px;object-fit:cover;border-radius:50%;border:3px solid var(--blue-deep);background:var(--chip)}
-.tm-card.big .tm-ph img{width:132px;height:132px;border-color:var(--red)}
-.tm-name{font-family:var(--head);font-size:24px;font-weight:700;line-height:1.1;margin:12px 0 2px}
-.tm-card.big .tm-name{font-size:30px;margin-top:0}
-.tm-role{color:var(--red);font-weight:700;font-size:15.5px}
-.tm-bio{color:var(--muted);font-size:15px;line-height:1.55;margin:10px 0 0}
-.tm-meta{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--muted)}
-.tm-meta span{background:var(--chip);border-radius:4px;padding:2px 9px}
+.tm-ph img{width:92px;height:92px;object-fit:cover;border-radius:50%;
+ border:2px solid var(--rule-2);background:var(--wash)}
+.tm-card.big .tm-ph img{width:124px;height:124px;border-color:var(--red)}
+.tm-name{font-size:23px;font-weight:800;line-height:1.14;margin:14px 0 3px}
+.tm-card.big .tm-name{font-size:29px;margin-top:0}
+.tm-role{color:var(--red);font-weight:600;font-size:15.5px}
+.tm-bio{color:var(--muted);font-size:15.5px;line-height:1.55;margin:11px 0 0;max-width:46ch}
+.tm-meta{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:6px 16px;
+ font-size:13.5px;color:var(--muted)}
 .tm-meta b{color:var(--ink);font-weight:600}
-.tm-note{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:18px 22px;margin-top:26px;font-size:15.5px;color:var(--muted)}
+.tm-note{border-top:3px solid var(--ink);padding:18px 0 0;margin-top:34px;
+ font-size:16px;color:var(--muted);max-width:76ch}
 .tm-note strong{color:var(--ink)}
-.tm-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.tm-cta a{font-family:var(--head);font-weight:600;font-size:18px;border-radius:7px;padding:8px 18px 5px}
-.tm-cta .p{background:var(--blue-deep);color:#fff}
-.tm-cta .w{background:#1fa855;color:#fff}
-.tm-cta .o{border:2px solid var(--blue-deep);color:var(--blue-deep)}
-:root[data-theme="dark"] .tm-cta .o{border-color:var(--blue);color:#fff}
-@media (max-width:1100px){.tm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:860px){.tm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tm-lead{grid-template-columns:1fr}}
-@media (max-width:560px){.tm-grid{grid-template-columns:1fr}.tm-hero{padding:24px 20px}.tm-card.big{flex-direction:column}}
+.tm-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.tm-cta a{font-family:var(--head);font-weight:800;font-size:18px;padding:9px 20px 7px}
+.tm-cta .p{background:var(--navy-deep);color:#fff}
+.tm-cta .p:hover{background:var(--red)}
+.tm-cta .w{background:#128c45;color:#fff}
+.tm-cta .w:hover{background:#0d6e35}
+.tm-cta .o{border:1.5px solid var(--ink);color:var(--ink)}
+.tm-cta .o:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:1100px){.tm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tm-grid .tm-card:nth-child(4n+1){border-inline-start:1px solid var(--rule);padding-inline-start:22px}
+ .tm-grid .tm-card:nth-child(3n+1){border-inline-start:0;padding-inline-start:0}}
+@media (max-width:860px){.tm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tm-grid .tm-card:nth-child(3n+1){border-inline-start:1px solid var(--rule);padding-inline-start:22px}
+ .tm-grid .tm-card:nth-child(odd){border-inline-start:0;padding-inline-start:0}
+ .tm-lead{grid-template-columns:1fr}
+ .tm-lead .tm-card{border-inline-start:0;padding-inline-start:0}
+ .tm-hero{padding:28px 22px 26px}}
+@media (max-width:560px){.tm-grid{grid-template-columns:1fr}
+ .tm-grid .tm-card{border-inline-start:0;padding-inline:0}
+ .tm-card.big{flex-direction:column}
+ .tm-stats div{padding-inline:14px;min-width:92px}
+ .tm-hero::after{display:none}}
 </style>
 </head>
 <body>
@@ -85,7 +103,6 @@
 <div class="states"><div class="wrap"><span class="st-l">राज्य</span><a href="./#/c/rajya/हरियाणा">हरियाणा</a><a href="./#/c/rajya/दिल्ली">दिल्ली</a><a href="./#/c/rajya/उत्तर प्रदेश">उत्तर प्रदेश</a><a href="./#/c/rajya/पंजाब">पंजाब</a><a href="./#/c/rajya/राजस्थान">राजस्थान</a><a href="./#/c/rajya/बिहार">बिहार</a><a href="./#/c/rajya/मध्य प्रदेश">मध्य प्रदेश</a><a href="./#/c/rajya/उत्तराखंड">उत्तराखंड</a><a href="./#/c/rajya/हिमाचल">हिमाचल</a><a href="./#/c/rajya/महाराष्ट्र">महाराष्ट्र</a><a href="./#/c/rajya/गुजरात">गुजरात</a></div></div>
 <main class="wrap" id="app-static" tabindex="-1">
 <section class="tm-hero">
-  <div class="tm-kick">Our Team</div>
   <h1>हमारी टीम</h1>
   <p>24x7 News Time की खबरें जिन लोगों की मेहनत से आप तक पहुंचती हैं। हर प्रतिनिधि के पास संस्थान का प्रेस परिचय पत्र है, जिस पर आईडी नंबर और वैधता दर्ज रहती है।</p>
   <div class="tm-stats">
