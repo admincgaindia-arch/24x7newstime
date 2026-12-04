@@ -58,12 +58,13 @@ function secHead(title, href) {
 return '<div class="sec-h"><h2>' + title + '</h2>' + (href ? '<a class="more" href="' + href + '">सभी देखें ›</a>' : '') + '</div>';
 }
 function sidebar() {
-var l = latest().filter(function (x) { return !ASTRO.test(x.t); }).slice(0, 18);
+var st = latest().filter(function (x) { return x.st; });
+var l = st.length >= 8 ? st.slice(0, 14) : latest().filter(function (x) { return !ASTRO.test(x.t); }).slice(0, 14);
 return '<aside class="side">' +
-'<section class="box"><h2><span class="dot" aria-hidden="true"></span>ताज़ा खबरें</h2><ol class="tl">' +
+'<section class="box"><h2><span class="dot" aria-hidden="true"></span>राज्यों से</h2><ol class="tl">' +
 l.map(function (it) {
-return '<li><time datetime="' + new Date(it.ts).toISOString() + '">' + hhmm(it.ts) + '</time><a ' + ext(it) + '>' + esc(it.t) + '</a></li>';
-}).join('') + '</ol><a class="all" href="#/taza">सभी ताज़ा खबरें ›</a></section>' +
+return '<li><span class="stn">' + esc(it.st || CAT[it.c] || '') + '</span><a ' + ext(it) + '>' + esc(it.t) + '</a></li>';
+}).join('') + '</ol><a class="all" href="#/c/rajya">सभी राज्यों की खबरें ›</a></section>' +
 '<section class="box cbox"><h2>खबर या विज्ञापन दें</h2><div class="cbox-b"><p>अपने इलाके की खबर, फोटो या विज्ञापन के लिए संपर्क करें।</p>' +
 '<a class="cb-btn call" href="tel:+918689096000">📞 86890 96000</a><a class="cb-btn call" href="tel:+919996647888">📞 99966 47888</a>' +
 '<a class="cb-btn wa" href="https://wa.me/918689096000" target="_blank" rel="noopener">WhatsApp पर भेजें</a>' +
@@ -76,50 +77,79 @@ CATS.map(function (c) { return '<a href="#/c/' + c[0] + '">' + c[1] + '</a>'; })
 function card4(it) {
 return '<a class="c4" ' + ext(it) + '>' + thumb(it) + '<h3>' + esc(it.t) + '</h3>' + meta(it) + '</a>';
 }
+function rowText(it) {
+return '<a class="rt" ' + ext(it) + '><time datetime="' + new Date(it.ts).toISOString() + '">' + hhmm(it.ts) + '</time><span>' + esc(it.t) + '</span></a>';
+}
+function briefItem(it) {
+return '<a class="bi" ' + ext(it) + '><h3>' + esc(it.t) + '</h3><div class="meta"><span class="src">' + esc(it.s) + '</span><time datetime="' + new Date(it.ts).toISOString() + '">' + ago(it.ts) + '</time></div></a>';
+}
+var TREAT = { desh: 'block', rajya: 'block', videsh: 'block',
+khel: 'grid', manoranjan: 'grid', auto: 'grid', lifestyle: 'grid',
+business: 'brief', tech: 'brief', naukri: 'brief', dharm: 'brief' };
+var ORDER = ['desh','khel','business','rajya','manoranjan','tech',
+'videsh','lifestyle','dharm','auto','naukri'];
 function home() {
 var used = {};
 var top = DATA.top.map(function (id) { return BY[id]; }).filter(Boolean);
 var withImg = top.filter(function (x) { return x.img; });
 var lead = withImg[0] || top[0] || latest()[0];
 used[lead.id] = 1;
-var subs = withImg.filter(function (x) { return !used[x.id]; }).slice(0, 3);
-subs.forEach(function (x) { used[x.id] = 1; });
-var side = top.filter(function (x) { return !used[x.id]; }).slice(0, 6);
-side.forEach(function (x) { used[x.id] = 1; });
+
+// the lead runs big; beside it a dense, time-stamped list of what else is happening
+var now = latest().filter(function (x) { return !used[x.id] && !ASTRO.test(x.t); }).slice(0, 7);
+now.forEach(function (x) { used[x.id] = 1; });
+
+var band = withImg.filter(function (x) { return !used[x.id]; }).slice(0, 3);
+if (band.length < 3) band = latest().filter(function (x) { return x.img && !used[x.id]; }).slice(0, 3);
+band.forEach(function (x) { used[x.id] = 1; });
+
 var h = '<div class="page"><div>';
-h += '<section class="hero" aria-label="बड़ी खबरें"><div class="hero-main"><article class="lead"><a class="lead-link" ' + ext(lead) + '>' +
+h += '<section class="hero" aria-label="बड़ी खबर"><article class="lead"><a class="lead-link" ' + ext(lead) + '>' +
 '<div class="th lead-th">' + (lead.img ? '<img src="' + esc(lead.img) + '" alt="" fetchpriority="high" referrerpolicy="no-referrer">' : '') +
 '<div class="lead-over"><span class="badge">बड़ी खबर</span><h1>' + esc(lead.t) + '</h1>' + meta(lead, true) + '</div></div></a>' +
 (lead.d ? '<p class="lead-d">' + esc(lead.d) + '</p>' : '') + share(lead) + '</article>' +
-'<div class="subs">' + subs.map(card4).join('') + '</div></div>' +
-'<div class="tops"><h2>टॉप खबरें</h2>' + side.map(row).join('') + '</div></section>';
+'<div class="now"><h2>इस वक्त</h2><div class="rts">' + now.map(rowText).join('') +
+'</div><a class="all" href="#/taza">सभी ताज़ा खबरें ›</a></div></section>';
+
+if (band.length) {
+h += '<section class="band" aria-label="और बड़ी खबरें">' + band.map(card4).join('') + '</section>';
+}
+
 var pics = latest().filter(function (x) { return x.img && !used[x.id] && !ASTRO.test(x.t) && (x.c === 'manoranjan' || x.c === 'khel' || x.c === 'videsh' || x.c === 'desh'); }).slice(0, 10);
 if (pics.length >= 4) {
 h += '<section class="sec pics" aria-label="तस्वीरों में">' + secHead('तस्वीरों में', '') + '<div class="strip">' +
 pics.map(function (it) { return '<a class="pic" ' + ext(it) + '><div class="th">' + '<img src="' + esc(it.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></div><span>' + esc(it.t) + '</span></a>'; }).join('') + '</div></section>';
 }
-var GRID = { khel: 1, manoranjan: 1, tech: 1, lifestyle: 1, auto: 1 };
-CATS.forEach(function (c) {
+
+var seq = ORDER.map(function (k) { for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === k) return CATS[i]; return null; }).filter(Boolean);
+CATS.forEach(function (c) { if (ORDER.indexOf(c[0]) < 0) seq.push(c); });
+seq.forEach(function (c) {
 var list = byCat(c[0]).filter(function (x) { return !used[x.id]; });
 if (list.length < 3) return;
+var mode = TREAT[c[0]] || 'block';
 var body;
-if (GRID[c[0]]) {
+if (mode === 'grid') {
 var g = list.filter(function (x) { return x.img; }).slice(0, 4);
 if (g.length < 4) g = list.slice(0, 4);
 g.forEach(function (x) { used[x.id] = 1; });
 body = '<div class="grid4">' + g.map(card4).join('') + '</div>';
+} else if (mode === 'brief') {
+var bl = list.slice(0, 6);
+bl.forEach(function (x) { used[x.id] = 1; });
+body = '<div class="brief">' + bl.map(briefItem).join('') + '</div>';
 } else {
 var f = list.filter(function (x) { return x.img; })[0] || list[0];
-var rest = list.filter(function (x) { return x !== f; }).slice(0, 4);
+var rest = list.filter(function (x) { return x !== f; }).slice(0, 5);
 used[f.id] = 1; rest.forEach(function (x) { used[x.id] = 1; });
 body = '<div class="block"><article><a class="feat" ' + ext(f) + '>' + thumb(f) + '<h3>' + esc(f.t) + '</h3>' +
-(f.d ? '<p>' + esc(f.d) + '</p>' : '') + '</a>' + meta(f) + '</article><div class="tops">' + rest.map(row).join('') + '</div></div>';
+(f.d ? '<p>' + esc(f.d) + '</p>' : '') + '</a>' + meta(f) + '</article><div class="rts side-rts">' + rest.map(rowText).join('') + '</div></div>';
 }
-h += '<section class="sec sec-' + c[0] + '" aria-label="' + c[1] + '">' + secHead(c[1], '#/c/' + c[0]) + body + '</section>';
+h += '<section class="sec sec-' + c[0] + ' t-' + mode + '" aria-label="' + c[1] + '">' + secHead(c[1], '#/c/' + c[0]) + body + '</section>';
 });
 h += '</div>' + sidebar() + '</div>';
 return h;
 }
+
 function listView(title, list, opts) {
 opts = opts || {};
 var h = '<div class="page"><div><div class="page-h"><h1>' + title + '</h1><span class="count">' + list.length + ' खबरें</span></div>';
