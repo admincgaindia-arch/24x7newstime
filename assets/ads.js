@@ -3,6 +3,21 @@
 (function () {
   var ADS = [
     {
+      brand: "SAKAAR", sub: "India Development & Empowerment Council",
+      call: "85100 97300", tel: "tel:+918510097300",
+      l1: "मुद्रा | PMEGP | PM-FME | उद्यम | विश्वकर्मा", l2: "योजना की जानकारी व फ़ॉर्म सहायता — बिल्कुल निःशुल्क",
+      cta: "मुफ़्त शिविर बुक करें", link: "https://sakaarindia.org/hi/contact.html?utm_source=24x7newstime&utm_medium=banner",
+      color: "#6b1724", color2: "#3b0c13", accent: "#d6a64e",
+      panels: [
+        { bg: "linear-gradient(135deg,#6b1724,#3b0c13)", fg: "#fff", kick: "मिशन योजना से समृद्धि", kickC: "#f3d48a",
+          head: "₹0 फ़ीस,<br>हमेशा", headC: "#f3d48a", sub: "सही योजना, सही व्यक्ति तक",
+          chips: [["किसान", "#d6a64e", "#3b0c13"], ["SHG", "rgba(255,255,255,.18)", "#fff"]] },
+        { bg: "#fbf3df", fg: "#3b0c13", kick: "किसके लिए", kickC: "#6b1724",
+          head: "किसान · महिलाएँ<br>युवा · छोटे व्यापारी", headC: "#6b1724", sub: "हरियाणा व दिल्ली में शिविर",
+          chips: [["धारा 8 संस्था", "#6b1724", "#fff"], ["सरकारी संस्था नहीं", "#e9d6a8", "#3b0c13"]] }
+      ]
+    },
+    {
       brand: "CGA", sub: "Canjain Global Advisors",
       call: "011-71906890", tel: "tel:+911171906890",
       l1: "CA · Advocate · CMA · CS", l2: "आयकर · GST · कंपनी रजिस्ट्रेशन · केस",
