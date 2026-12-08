@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://24x7newstime.in/</loc><changefreq>always</changefreq></url>
-<url><loc>https://24x7newstime.in/about.html</loc><changefreq>monthly</changefreq></url>
-<url><loc>https://24x7newstime.in/team.html</loc><changefreq>monthly</changefreq></url>
-<url><loc>https://24x7newstime.in/contact.html</loc><changefreq>monthly</changefreq></url>
-<url><loc>https://24x7newstime.in/privacy.html</loc><changefreq>monthly</changefreq></url>
-<url><loc>https://24x7newstime.in/disclaimer.html</loc><changefreq>monthly</changefreq></url>
+<url><loc>https://24x7newstime.in/</loc><lastmod>2026-12-08</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>
+<url><loc>https://24x7newstime.in/about.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://24x7newstime.in/team.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://24x7newstime.in/contact.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://24x7newstime.in/vigyapan.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+<url><loc>https://24x7newstime.in/bhejein.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://24x7newstime.in/grievance.html</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+<url><loc>https://24x7newstime.in/editorial-policy.html</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+<url><loc>https://24x7newstime.in/corrections.html</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+<url><loc>https://24x7newstime.in/privacy.html</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+<url><loc>https://24x7newstime.in/disclaimer.html</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>

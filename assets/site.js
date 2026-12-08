@@ -9,6 +9,7 @@ var CAT = {}; CATS.forEach(function (c) { CAT[c[0]] = c[1]; });
 var TZ = { timeZone: 'Asia/Kolkata' };
 var app = document.getElementById('app');
 var DATA = null, BY = {}, PAGE = 24, shown = PAGE, stateFilter = '';
+var OWN = [];
 function esc(s) {
 return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
 return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -26,7 +27,7 @@ return d === 1 ? 'कल' : d + ' दिन पहले';
 function hhmm(ts) {
 return new Date(ts).toLocaleTimeString('hi-IN', Object.assign({ hour: '2-digit', minute: '2-digit', hour12: true }, TZ));
 }
-function ext(it) { return 'href="' + esc(it.u) + '" target="_blank" rel="noopener"'; }
+function ext(it) { return it.own ? 'href="' + esc(it.u) + '"' : 'href="' + esc(it.u) + '" target="_blank" rel="noopener"'; }
 function thumb(it, cls) {
 var inner = it.img
 ? '<img src="' + esc(it.img) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
@@ -34,7 +35,7 @@ var inner = it.img
 return '<div class="th ' + (cls || '') + (it.img ? '' : ' noimg') + '" data-src="' + esc(it.s) + '">' + inner + '</div>';
 }
 function meta(it, withCat) {
-return '<div class="meta"><span class="src">' + esc(it.s) + '</span>' +
+return '<div class="meta">' + (it.own ? '<span class="own-b">हमारी खबर</span>' : '') + '<span class="src">' + esc(it.s) + '</span>' +
 (it.st ? '<span class="st">' + esc(it.st) + '</span>' : '') +
 (withCat && CAT[it.c] ? '<span>' + CAT[it.c] + '</span>' : '') +
 '<time datetime="' + new Date(it.ts).toISOString() + '">' + ago(it.ts) + '</time></div>';
@@ -88,12 +89,21 @@ khel: 'grid', manoranjan: 'grid', auto: 'grid', lifestyle: 'grid',
 business: 'brief', tech: 'brief', naukri: 'brief', dharm: 'brief' };
 var ORDER = ['desh','khel','business','rajya','manoranjan','tech',
 'videsh','lifestyle','dharm','auto','naukri'];
+function ownBlock(used) {
+var l = OWN.slice().sort(function (a, b) { return b.ts - a.ts; });
+if (!l.length) return '';
+var g = l.slice(0, 4);
+if (used) g.forEach(function (x) { used[x.id] = 1; });
+return '<section class="sec t-grid sec-hamari" aria-label="हमारी खबरें">' +
+secHead('हमारी खबरें', '#/hamari') + '<div class="grid4">' + g.map(card4).join('') + '</div></section>';
+}
 function home() {
 var used = {};
 var top = DATA.top.map(function (id) { return BY[id]; }).filter(Boolean);
 var withImg = top.filter(function (x) { return x.img; });
 var lead = withImg[0] || top[0] || latest()[0];
 used[lead.id] = 1;
+OWN.forEach(function (x) { used[x.id] = 1; });
 
 // the lead runs big; beside it a dense, time-stamped list of what else is happening
 var now = latest().filter(function (x) { return !used[x.id] && !ASTRO.test(x.t); }).slice(0, 7);
@@ -110,6 +120,8 @@ h += '<section class="hero" aria-label="बड़ी खबर"><article class="
 (lead.d ? '<p class="lead-d">' + esc(lead.d) + '</p>' : '') + share(lead) + '</article>' +
 '<div class="now"><h2>इस वक्त</h2><div class="rts">' + now.map(rowText).join('') +
 '</div><a class="all" href="#/taza">सभी ताज़ा खबरें ›</a></div></section>';
+
+h += ownBlock(used);
 
 if (band.length) {
 h += '<section class="band" aria-label="और बड़ी खबरें">' + band.map(card4).join('') + '</section>';
@@ -191,6 +203,12 @@ var parts = hsh.split('/'), key = 'home', html, title = '24x7 News Time — ह�
 if (parts[0] === 'c' && CAT[parts[1]]) {
 stateFilter = parts[1] === 'rajya' && parts[2] ? parts[2] : '';
 key = parts[1]; html = category(parts[1]); title = CAT[parts[1]] + ' की ताज़ा खबरें — 24x7 News Time';
+} else if (parts[0] === 'hamari') {
+key = 'hamari';
+html = OWN.length
+? listView('हमारी खबरें', OWN.slice().sort(function (a, b) { return b.ts - a.ts; }), { withCat: true })
+: '<div class="page"><div><div class="page-h"><h1>हमारी खबरें</h1></div><div class="empty">हमारे संवाददाताओं की खबरें यहां आएंगी।</div></div>' + sidebar() + '</div>';
+title = 'हमारी खबरें — 24x7 News Time';
 } else if (parts[0] === 'taza') {
 key = 'taza'; html = listView('ताज़ा खबरें', latest(), { withCat: true }); title = 'ताज़ा खबरें — 24x7 News Time';
 } else if (parts[0] === 'khoj' && parts[1]) {
@@ -227,15 +245,16 @@ u.classList.toggle('stale', Date.now() - t > 3 * 3600000);
 var ASTRO = /rashifal|horoscope|panchang|tarot|राशिफल|पंचांग|ज्योतिष|लव राशि/i;
 function ingest(d) {
 DATA = d; BY = {};
+if (OWN.length) d.items = OWN.concat(d.items.filter(function (x) { return !x.own; }));
 var astro = {};
 d.items.forEach(function (x) {
-if (ASTRO.test(x.t)) { x.c = 'dharm'; astro[x.id] = 1; }
+if (!x.own && ASTRO.test(x.t)) { x.c = 'dharm'; astro[x.id] = 1; }
 BY[x.id] = x;
 });
 d.top = (d.top || []).filter(function (id) { return !astro[id]; });
 d.ticker = (d.ticker || []).filter(function (id) { return !astro[id]; });
 }
-var SRC = ['https://raw.githubusercontent.com/admincgaindia-arch/24x7newstime/data/news.json', 'data/news.json'];
+var SRC = ['https://raw.githubusercontent.com/admincgaindia-arch/24x7newstime/data/news.json', '/data/news.json'];
 function getData(i) {
 i = i || 0;
 return fetch(SRC[i] + '?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
@@ -399,9 +418,94 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !b
 chatInit();
 var tt = document.getElementById('totop');
 if (tt) window.addEventListener('scroll', function () { tt.hidden = window.scrollY < 900; }, { passive: true });
+function ownNav() {
+if (!OWN.length) return;
+var ul = document.querySelector('.nav ul');
+if (!ul || ul.querySelector('[data-k="hamari"]')) return;
+var li = document.createElement('li');
+li.innerHTML = '<a data-k="hamari" href="' + (app ? '#/hamari' : '/#/hamari') + '">हमारी खबरें</a>';
+if (ul.children[1]) ul.insertBefore(li, ul.children[1]); else ul.appendChild(li);
+}
+function loadOwn() {
+return fetch('/data/articles.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' })
+.then(function (r) { return r.ok ? r.json() : null; })
+.then(function (a) {
+if (!a || !a.items || !a.items.length) return;
+OWN = a.items.map(function (x) { x.own = 1; x.s = x.s || '24x7 News Time'; return x; });
+ownNav();
+})
+.catch(function () {});
+}
 if (app) {
-load(true);
+loadOwn().then(function () { load(true); });
 setInterval(function () { load(false); }, 2 * 60000);
 setInterval(setUpdated, 60000);
+} else {
+loadOwn();
 }
+
+/* ---------- our own article page: copy link + related stories ---------- */
+(function () {
+var cp = document.querySelector('.art-cp');
+if (cp) cp.addEventListener('click', function () {
+var u = cp.getAttribute('data-u') || location.href;
+var done = function () { var t = cp.textContent; cp.textContent = 'लिंक कॉपी हो गया'; setTimeout(function () { cp.textContent = t; }, 1800); };
+if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, done);
+else { var ta = document.createElement('textarea'); ta.value = u; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); }
+});
+var rel = document.getElementById('artRel'), list = document.getElementById('artRelList');
+if (!rel || !list) return;
+var cat = rel.getAttribute('data-cat') || '';
+var here = location.pathname;
+getData(0).then(function (d) {
+var items = (d.items || []).filter(function (x) { return x.u && x.u.indexOf(here) < 0; });
+var pick = items.filter(function (x) { return x.c === cat && x.img; }).slice(0, 4);
+if (pick.length < 4) {
+var seen = {}; pick.forEach(function (x) { seen[x.id] = 1; });
+pick = pick.concat(items.filter(function (x) { return !seen[x.id] && x.img; })
+.sort(function (a, b) { return b.ts - a.ts; }).slice(0, 4 - pick.length));
+}
+if (!pick.length) return;
+list.innerHTML = pick.map(card4).join('');
+rel.hidden = false;
+}).catch(function () {});
+})();
+
+/* ---------- reporter story form (bhejein.html) ---------- */
+(function () {
+var f = document.getElementById('newsForm');
+if (!f) return;
+var msg = document.getElementById('f-msg'), btn = document.getElementById('f-send');
+var ti = document.getElementById('f-title'), bo = document.getElementById('f-body');
+var tc = document.getElementById('f-tc'), bc = document.getElementById('f-bc');
+if (ti && tc) ti.addEventListener('input', function () { tc.textContent = ti.value.length; });
+if (bo && bc) bo.addEventListener('input', function () { bc.textContent = bo.value.trim().length; });
+function say(t, cls) { msg.textContent = t; msg.className = 'frm-msg ' + (cls || ''); }
+f.addEventListener('submit', function (e) {
+e.preventDefault();
+if (!f.checkValidity()) { say('कृपया * वाले सभी खाने भरें और पुष्टि पर निशान लगाएं।', 'bad'); f.reportValidity(); return; }
+if (bo.value.trim().length < 200) { say('खबर कम से कम 200 अक्षर की होनी चाहिए।', 'bad'); bo.focus(); return; }
+var d = {};
+['name','code','place','state','cat','title','body','img','note'].forEach(function (k) {
+var el = f.elements[k]; d[k] = el ? String(el.value).trim() : '';
+});
+btn.disabled = true; say('भेजी जा रही है…');
+fetch('https://cga.app.n8n.cloud/webhook/khabar', {
+method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d)
+}).then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }); })
+.then(function (res) {
+btn.disabled = false;
+if (res && res.ok) {
+say('खबर संपादक के पास पहुंच गई है' + (res.url ? ' और प्रकाशित हो गई है।' : '। स्वीकृत होने पर प्रकाशित हो जाएगी।'), 'ok');
+if (res.url) { var a = document.createElement('a'); a.href = res.url; a.textContent = ' खबर देखें ›'; msg.appendChild(a); }
+f.reset(); if (tc) tc.textContent = '0'; if (bc) bc.textContent = '0';
+} else {
+say((res && res.error) || 'भेजी नहीं जा सकी। कोड जांचें या संपादक को फोन करें।', 'bad');
+}
+}).catch(function () {
+btn.disabled = false;
+say('नेटवर्क की दिक्कत है। खबर WhatsApp 86890 96000 पर भेज दें।', 'bad');
+});
+});
+})();
 })();
