@@ -67,9 +67,9 @@ l.map(function (it) {
 return '<li><span class="stn">' + esc(it.st || CAT[it.c] || '') + '</span><a ' + ext(it) + '>' + esc(it.t) + '</a></li>';
 }).join('') + '</ol><a class="all" href="#/c/rajya">सभी राज्यों की खबरें ›</a></section>' +
 '<section class="box cbox"><h2>खबर या विज्ञापन दें</h2><div class="cbox-b"><p>अपने इलाके की खबर, फोटो या विज्ञापन के लिए संपर्क करें।</p>' +
-'<a class="cb-btn call" href="tel:+918689096000">📞 86890 96000</a><a class="cb-btn call" href="tel:+919996647888">📞 99966 47888</a>' +
+'<a class="cb-btn call" href="tel:+918689096000">📞 86890 96000</a>' +
 '<a class="cb-btn wa" href="https://wa.me/918689096000" target="_blank" rel="noopener">WhatsApp पर भेजें</a>' +
-'<a class="cb-mail" href="mailto:admin.24x7newstime@gmail.com">admin.24x7newstime@gmail.com</a></div></section>' +
+'<a class="cb-mail" href="mailto:admin.24x7newstime@gmail.com">admin.24x7newstime@gmail.com</a><a class="all" href="/vigyapan.html">विज्ञापन दरें देखें ›</a></div></section>' +
 '<section class="box"><h2>सेक्शन</h2><div class="catlinks">' +
 CATS.map(function (c) { return '<a href="#/c/' + c[0] + '">' + c[1] + '</a>'; }).join('') + '</div></section>' +
 '<section class="box"><h2>हमारे बारे में</h2><p class="box-note"><strong>24x7 News Time</strong> पर देश के बड़े हिंदी प्रकाशकों की सुर्खियां हर 30 मिनट में अपने आप जुड़ती हैं। पूरी खबर पढ़ने के लिए शीर्षक पर क्लिक करें, वह मूल प्रकाशक की साइट पर खुलेगी।</p></section>' +
